@@ -1,5 +1,5 @@
 <p align="center">
-	<img src="assets/ztream-logo.png" alt="Ztream" width="420" />
+	<img src="assets/logo.png" alt="Ztream" width="420" />
 </p>
 
 <p align="center">
