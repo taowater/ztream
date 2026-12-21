@@ -3,8 +3,6 @@ package com.taowater.ztream.assist;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.UtilityClass;
 
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodHandles;
 import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -72,40 +70,6 @@ public class Functions {
         public R apply(T t) {
             return fun.apply(t, index.getAndAdd(1));
         }
-    }
-
-
-    /**
-     * 将一个判断函数包装为空安全的判断函数
-     * 注意缓存内存消耗
-     *
-     * @param predicate 谓语
-     */
-    @SuppressWarnings("unchecked")
-    public static <T> Predicate<? super T> safe(Predicate<? super T> predicate) {
-        return (Predicate<? super T>) CACHE.computeIfAbsent(predicate.getClass(), k -> {
-            try {
-                MethodHandle mh = MethodHandles.lookup().unreflect(predicate.getClass()
-                                .getMethod("test", Object.class))
-                        .bindTo(predicate);
-                return t -> {
-                    if (t == null) {
-                        return false;
-                    }
-                    try {
-                        Boolean result = (Boolean) mh.invoke(t);
-                        if (Objects.isNull(result)) {
-                            return false;
-                        }
-                        return result;
-                    } catch (Throwable e) {
-                        throw new RuntimeException(e);
-                    }
-                };
-            } catch (Exception e) {
-                return predicate;
-            }
-        });
     }
 
     /**

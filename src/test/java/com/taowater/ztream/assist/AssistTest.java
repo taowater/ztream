@@ -5,14 +5,7 @@ import com.taowater.ztream.op.math.Peak;
 import org.junit.jupiter.api.Test;
 
 import java.util.AbstractMap.SimpleEntry;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Spliterator;
+import java.util.*;
 import java.util.Spliterators.AbstractSpliterator;
 import java.util.function.Predicate;
 import java.util.stream.Collector;
@@ -39,18 +32,6 @@ class AssistTest {
         assertEquals("b1", function.apply("b"));
         assertTrue(Functions.of(v -> true).test("x"));
         assertFalse(Functions.of(v -> null).test("x"));
-    }
-
-    @Test
-    void safePredicateRejectsNullAndPreservesResults() {
-        Predicate<String> nonEmpty = value -> !value.isEmpty();
-        Predicate<? super String> safe = Functions.safe(nonEmpty);
-
-        assertFalse(safe.test(null));
-        assertFalse(safe.test(""));
-        assertTrue(safe.test("x"));
-        Predicate<String> throwing = new ThrowingPredicate();
-        assertThrows(RuntimeException.class, () -> Functions.safe(throwing).test("x"));
     }
 
     @Test
